@@ -1,4 +1,5 @@
 import pygame
+from player import *
 
 #imports all variables from constants.py
 from constants import *
@@ -16,6 +17,8 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    Player1 = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2) #instantiate player object from player.py
+
 #Beginning of game loop that uses a while loop to constantly update game screen, fill in black bankground
 # and allow exit of game
     running = True
@@ -24,8 +27,11 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill((0,0,0))
-        pygame.display.flip()
         dt = clock.tick(60)/1000
+        Player1.draw(screen) #redraw player with each loop
+        pygame.display.flip()
+    
+
 
 
 if __name__ == "__main__":
