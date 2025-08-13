@@ -1,16 +1,23 @@
 import pygame
+
+#imports all variables from constants.py
 from constants import *
 
 
 def main():
-    pygame.init()
-    pygame.display.init()
+    pygame.init() #initialize pygame
+    pygame.display.init() #initialize pygame display screen
     print("Starting Asteroids!")
     print (f"Screen width: {SCREEN_WIDTH}")
     print (f"Screen height: {SCREEN_HEIGHT}")
 
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) #sets size of display screen
 
+    clock = pygame.time.Clock()
+    dt = 0
+
+#Beginning of game loop that uses a while loop to constantly update game screen, fill in black bankground
+# and allow exit of game
     running = True
     while running:
         for event in pygame.event.get():
@@ -18,6 +25,7 @@ def main():
                 return
         screen.fill((0,0,0))
         pygame.display.flip()
+        dt = clock.tick(60)/1000
 
 
 if __name__ == "__main__":
